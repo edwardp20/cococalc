@@ -50,7 +50,7 @@ tasks.shadowJar {
     mergeServiceFiles()
     exclude("META-INF/**/*.SF", "META-INF/**/*.RSA", "META-INF/**/*.DSA", "META-INF/**/*.EC")
     archiveBaseName.set("cococalc")  // jar 文件的基本名字
-    archiveVersion.set("1.0-snapshot1")  // jar 文件的版本号
+    archiveVersion.set("1.0-snapshot2")  // jar 文件的版本号
     archiveClassifier.set("")  // jar
     from("../LICENSE") {
         into("META-INF/legal/")

@@ -19,14 +19,32 @@ package com.edwardp20.cococalc.repl;
 */
 import java.util.ArrayList;
 
-//暂时还不能引入这个类，因为还没有写
-//import com.edwardp20.cococalc.config.CocoConfig;
+import com.edwardp20.cococalc.config.CocoConfig;
 
 public class REPLAnalyzer {
     //TODO:实现将parse结果和实际设置的转换
-    public static void set(String parameterLine) {
-        ArrayList<String> arr = JlineTalker.split(parameterLine);
-        //先打印看看切得对不对
-        System.out.println(arr);
+    public static void set(ArrayList<String> parameterArr) {
+        int indexOfcache = -1;
+        System.out.println(parameterArr);
+        for(int i = 0;i < arr.size();i++) {
+            if((parameterArr.get(i).equals("--cache")) || (parameterArr.get(i).equals("-c"))) {
+                indexOfcache = i;
+                break;
+            }
+        }
+        if(indexOfcache == -1) {
+            return;
+        }
+        if((indexOfcache + 1) == (parameterArr.size())) {
+            return;
+        }
+        String result = arr.get(indexOfcache + 1);
+        if(result.equals("true")) {
+            CocoConfig.cacheOnOff = true;
+        } else if(result.equals("false")) {
+            CocoConfig.cacheOnOff = false;
+        } else {
+            System.exit(1);
+        }
     }
 }
