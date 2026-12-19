@@ -19,6 +19,7 @@ package com.edwardp20.cococalc.repl;
 */
 import org.jline.reader.impl.DefaultParser;
 import org.jline.reader.Parser;
+import org.jline.reader.ParsedLine;
 
 import java.util.ArrayList;
 
@@ -27,7 +28,12 @@ public class JlineTalker {
     public static DefaultParser jlineParserInstance = new DefaultParser();
     
     public static ArrayList<String> split(String line) {
-        //切词并返回!
-        return new ArrayList<String>(jlineParserInstance.parse(line,line.length(),Parser.ParseContext.ACCEPT_LINE));
+        //事实上，这个parse()返回的是一个ArgumentList
+        ParsedLine tmpArr = jlineParserInstance.parse(line,line.length(),Parser.ParseContext.ACCEPT_LINE);
+        //需要转换
+        ArrayList<String> arrForReturn = new ArrayList<String>(tmpArr.words());
+        return arrForReturn;
     }
+
+    
 }

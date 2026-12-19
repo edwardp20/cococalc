@@ -1,4 +1,4 @@
-package com.edwardp20.repl;
+package com.edwardp20.cococalc.repl;
 /**
 * REPLAnalyzer
 * 
@@ -17,6 +17,16 @@ package com.edwardp20.repl;
 * You should have received a copy of the GNU General Public License
 * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+import java.util.ArrayList;
+
+//暂时还不能引入这个类，因为还没有写
+//import com.edwardp20.cococalc.config.CocoConfig;
+
 public class REPLAnalyzer {
     //TODO:实现将parse结果和实际设置的转换
+    public static void set(String parameterLine) {
+        ArrayList<String> arr = JlineTalker.split(parameterLine);
+        //先打印看看切得对不对
+        System.out.println(arr);
+    }
 }

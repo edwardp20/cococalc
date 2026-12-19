@@ -42,7 +42,7 @@ public class Coco {
             //收命令
             String command = s.nextLine();
             if(command.equals("--exit")) {
-                CacheUtils.writeJsonFileFromHashMap("cococalc-cache-unstable.json",mapToStore);
+                CacheUtils.writeJsonFileFromHashMap("cococalc-cache-unstable.json",cacheMap);
                 System.exit(0);
             }
             /*用户输入
