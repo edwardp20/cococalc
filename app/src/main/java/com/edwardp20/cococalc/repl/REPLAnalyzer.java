@@ -23,10 +23,10 @@ import com.edwardp20.cococalc.config.CocoConfig;
 
 public class REPLAnalyzer {
     //TODO:实现将parse结果和实际设置的转换
-    public static void set(ArrayList<String> parameterArr) {
+    public static void setCache(ArrayList<String> parameterArr) {
         int indexOfcache = -1;
         System.out.println(parameterArr);
-        for(int i = 0;i < arr.size();i++) {
+        for(int i = 0;i < parameterArr.size();i++) {
             if((parameterArr.get(i).equals("--cache")) || (parameterArr.get(i).equals("-c"))) {
                 indexOfcache = i;
                 break;
@@ -38,13 +38,21 @@ public class REPLAnalyzer {
         if((indexOfcache + 1) == (parameterArr.size())) {
             return;
         }
-        String result = arr.get(indexOfcache + 1);
+        String result = parameterArr.get(indexOfcache + 1);
         if(result.equals("true")) {
             CocoConfig.cacheOnOff = true;
         } else if(result.equals("false")) {
             CocoConfig.cacheOnOff = false;
         } else {
             System.exit(1);
+        }
+    }
+
+    public static boolean parameterLineJudger(String parameterLine) {
+        if((parameterLine.charAt(0)) == '@') {
+            return true;
+        } else {
+            return false;
         }
     }
 }

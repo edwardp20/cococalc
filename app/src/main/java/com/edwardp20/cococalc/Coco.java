@@ -28,21 +28,46 @@ import java.util.HashMap;
 
 import com.edwardp20.cococalc.util.NumberUtils;
 import com.edwardp20.cococalc.util.CacheUtils;
+import com.edwardp20.cococalc.util.FileIOUtils;
+import com.edwardp20.cococalc.repl.JlineTalker;
+import com.edwardp20.cococalc.repl.REPLAnalyzer;
+import com.edwardp20.cococalc.config.CocoConfig;
 
 public class Coco {
+
+    public static HashMap<String,String> cacheMap = new HashMap<String,String>();
+    
     public static void main(String[] args) {
         //Scanner
         Scanner s = new Scanner(System.in);
         //HashMap
-        HashMap<String,String> cacheMap = new HashMap<String,String>();
+        //HashMap<String,String> cacheMap = new HashMap<String,String>()
+        //检查是否有缓存文件
+        if(FileIOUtils.isExist("cococalc-cache-unstable.json")) {
+            cacheMap = CacheUtils.loadCacheFromJsonFile("cococalc-cache-unstable.json");
+        }
         //计算器主循环
         while(true) {
             //shell
             System.out.print("cococalc>");
             //收命令
             String command = s.nextLine();
+            if(command.isEmpty()) {
+                continue;
+            }
+            if(REPLAnalyzer.parameterLineJudger(command)) {
+                if(command.substring(1).isEmpty()) {
+                    System.out.println("?!棍母母棍!?");
+                    continue;
+                }
+                ArrayList<String> currentArrForAnalyze = JlineTalker.split(command.substring(1));
+                REPLAnalyzer.setCache(currentArrForAnalyze);
+                continue;
+            }
             if(command.equals("--exit")) {
-                CacheUtils.writeJsonFileFromHashMap("cococalc-cache-unstable.json",cacheMap);
+                if(CocoConfig.cacheOnOff){
+                    CacheUtils.writeJsonFileFromHashMap("cococalc-cache-unstable.json",cacheMap);
+                }
                 System.exit(0);
             }
             /*用户输入
@@ -65,15 +90,20 @@ public class Coco {
             }
             System.out.println(res);//否则才打印
             //add to cache(test)
-            cacheMap.put(command,res);
+            if(CocoConfig.cacheOnOff) {
+                cacheMap.put(command,res);
+            }
         }
     }
 
-    private static String processor(String command) {
+    public static String processor(String command) {
         //如果匹配到--exit，就直接退出
         //定义返回值
         String result = "= ";
-        BigDecimal tmp = null;
+        if(cacheMap.containsKey(command)) {
+            return cacheMap.get(command);
+        }
+        //BigDecimal tmp = null;
         if(command.equals("--version")) {
             System.out.println("1.0");
             return "PrintVersion";

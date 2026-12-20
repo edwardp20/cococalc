@@ -67,4 +67,9 @@ public class FileIOUtils {
             return "";
         }
     }
+
+    public static boolean isExist(String path) {
+        //直接返回File.exists()的结果
+        return Files.exists(Path.of(path));
+    }
 }
